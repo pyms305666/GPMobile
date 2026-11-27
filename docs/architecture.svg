@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="640" fill="#FFFFFF"/>
+  <text x="570" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#202124">GuitarPro 手机版 · 系统架构（Android 原生 + alphaTab）</text>
+
+  <!-- UI 层 -->
+  <rect x="240" y="55" width="660" height="95" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="570" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A73E8">UI 层 · Jetpack Compose</text>
+  <text x="570" y="115" text-anchor="middle" font-size="12.5" fill="#202124">曲谱页（嵌入 AlphaTabView） · 播放控制条 · 音轨面板 · 选段面板</text>
+
+  <!-- api 指令箭头（UI → SDK） -->
+  <line x1="610" y1="150" x2="610" y2="195" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="620" y="168" font-size="11" fill="#5F6368">api：playPause · seek · playbackSpeed · trackMute/Solo · loadSoundFont</text>
+  <!-- 渲染结果箭头（SDK → UI） -->
+  <line x1="520" y1="195" x2="520" y2="150" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="510" y="168" text-anchor="end" font-size="11" fill="#5F6368">渲染结果 + 光标回调</text>
+
+  <!-- alphaTab 容器 -->
+  <rect x="90" y="195" width="860" height="250" rx="10" fill="#F1F3F4" stroke="#9AA0A6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="105" y="222" font-size="13" font-weight="bold" fill="#5F6368">alphaTab Android SDK · net.alphatab:alphatab:1.9.0（MPL-2.0）</text>
+
+  <!-- ① 文件解析 -->
+  <rect x="115" y="245" width="220" height="90" rx="8" fill="#E6F4EA" stroke="#188038"/>
+  <text x="225" y="275" text-anchor="middle" font-size="14" font-weight="bold" fill="#188038">① 文件解析</text>
+  <text x="225" y="298" text-anchor="middle" font-size="12" fill="#202124">ScoreLoader</text>
+  <text x="225" y="318" text-anchor="middle" font-size="12" fill="#202124">GP3 / GP4 / GP5 / GPX / GP8</text>
+
+  <!-- ② 排版渲染 -->
+  <rect x="380" y="245" width="220" height="90" rx="8" fill="#E6F4EA" stroke="#188038"/>
+  <text x="490" y="275" text-anchor="middle" font-size="14" font-weight="bold" fill="#188038">② 排版渲染</text>
+  <text x="490" y="298" text-anchor="middle" font-size="12" fill="#202124">ScoreRenderer → Canvas</text>
+  <text x="490" y="318" text-anchor="middle" font-size="12" fill="#202124">五线谱 + 六线谱 · 光标跟随</text>
+
+  <!-- ③ AlphaSynth -->
+  <rect x="645" y="245" width="220" height="90" rx="8" fill="#E6F4EA" stroke="#188038"/>
+  <text x="755" y="275" text-anchor="middle" font-size="14" font-weight="bold" fill="#188038">③ AlphaSynth</text>
+  <text x="755" y="298" text-anchor="middle" font-size="12" fill="#202124">MIDI 软合成器</text>
+  <text x="755" y="318" text-anchor="middle" font-size="12" fill="#202124">SF2 / SF3 音源</text>
+
+  <!-- B1 → B2：曲谱模型 -->
+  <line x1="335" y1="290" x2="380" y2="290" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="357" y="283" text-anchor="middle" font-size="11" fill="#5F6368">曲谱模型</text>
+
+  <!-- B1 → B3：MIDI 事件 -->
+  <polyline points="225,335 225,420 755,420 755,335" fill="none" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="480" y="414" text-anchor="middle" font-size="11" fill="#5F6368">MIDI 事件</text>
+
+  <!-- B3 → B2：播放位置同步光标 -->
+  <line x1="645" y1="308" x2="600" y2="308" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="622" y="300" text-anchor="middle" font-size="11" fill="#5F6368">播放位置</text>
+
+  <!-- SAF 文件选择 -->
+  <rect x="115" y="490" width="200" height="90" rx="8" fill="#FCE8E6" stroke="#D93025"/>
+  <text x="215" y="520" text-anchor="middle" font-size="14" font-weight="bold" fill="#D93025">SAF 文件选择</text>
+  <text x="215" y="545" text-anchor="middle" font-size="12" fill="#202124">文件管理器 / 文件关联</text>
+  <text x="215" y="565" text-anchor="middle" font-size="12" fill="#202124">最近打开列表</text>
+  <line x1="215" y1="490" x2="215" y2="335" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="222" y="430" font-size="11" fill="#5F6368">Uri → bytes</text>
+
+  <!-- 音源资源 -->
+  <rect x="645" y="490" width="300" height="90" rx="8" fill="#FEF7E0" stroke="#F9AB00"/>
+  <text x="795" y="520" text-anchor="middle" font-size="14" font-weight="bold" fill="#B06000">音源资源</text>
+  <text x="795" y="545" text-anchor="middle" font-size="12" fill="#202124">内置默认 SF2（开箱即用）</text>
+  <text x="795" y="565" text-anchor="middle" font-size="12" fill="#202124">高质量音源 · 首次启动下载</text>
+  <line x1="795" y1="490" x2="795" y2="335" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="802" y="430" font-size="11" fill="#5F6368">loadSoundFont</text>
+
+  <!-- AudioTrack 输出 -->
+  <rect x="970" y="245" width="150" height="90" rx="8" fill="#EFEBF8" stroke="#7248B9"/>
+  <text x="1045" y="283" text-anchor="middle" font-size="14" font-weight="bold" fill="#7248B9">AudioTrack</text>
+  <text x="1045" y="308" text-anchor="middle" font-size="12" fill="#202124">系统音频输出</text>
+  <line x1="865" y1="290" x2="970" y2="290" stroke="#5F6368" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="917" y="283" text-anchor="middle" font-size="11" fill="#5F6368">音频流</text>
+</svg>

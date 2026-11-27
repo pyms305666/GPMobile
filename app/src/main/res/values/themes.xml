@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose 接管全部界面，这里只需要一个 NoActionBar 的壳主题 -->
+    <style name="Theme.PocketTab" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
